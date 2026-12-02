@@ -7,6 +7,6 @@ resources:
 - web-service.yaml
 - network-policies.yaml
 images:
-- digest: sha256:10ff5e35f48d12ffd3fd3df7d745b2ec5ca01b27ed64db7a8bfef876539ac955
+- digest: sha256:3c7c6fbcd46b00ec61ed923e9dfef7787487e1cc0b789b5f550fef3886c804e6
   name: ghcr.io/madfam-org/primavera3d/web
   newName: ghcr.io/madfam-org/primavera3d/web
