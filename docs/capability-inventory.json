@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "product": "primavera3d",
+  "service": "primavera3d",
+  "owner": "primavera3d",
+  "coverage": "partial",
+  "source_revision": "bda9d3600bb73367d1c42dbbdaa3670db28c5789",
+  "observed_at": "2026-12-09T13:15:06+00:00",
+  "capabilities": [
+    {
+      "id": "services",
+      "label": "Explorar procesos de fabricación",
+      "job": "Consultar los servicios de fabricación disponibles antes de solicitar una cotización.",
+      "audience": "product_users",
+      "lifecycle": "implemented",
+      "evidence_url": "https://github.com/madfam-org/primavera3d/blob/bda9d3600bb73367d1c42dbbdaa3670db28c5789/apps/web/app/services/page.tsx",
+      "surfaces": [
+        {
+          "kind": "browser",
+          "entry": "https://primavera3d.com/services",
+          "action": "read",
+          "access": "anonymous",
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/primavera3d/blob/bda9d3600bb73367d1c42dbbdaa3670db28c5789/apps/web/app/services/page.tsx"
+        }
+      ],
+      "offers": []
+    },
+    {
+      "id": "portfolio",
+      "label": "Revisar trabajos de fabricación",
+      "job": "Explorar el portafolio para comparar tipos de pieza y proyectos.",
+      "audience": "product_users",
+      "lifecycle": "implemented",
+      "evidence_url": "https://github.com/madfam-org/primavera3d/blob/bda9d3600bb73367d1c42dbbdaa3670db28c5789/apps/web/app/portfolio/page.tsx",
+      "surfaces": [
+        {
+          "kind": "browser",
+          "entry": "https://primavera3d.com/portfolio",
+          "action": "read",
+          "access": "anonymous",
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/primavera3d/blob/bda9d3600bb73367d1c42dbbdaa3670db28c5789/apps/web/app/portfolio/page.tsx"
+        }
+      ],
+      "offers": []
+    },
+    {
+      "id": "quote",
+      "label": "Solicitar una cotización",
+      "job": "Iniciar la cotización de una pieza y elegir el proceso de fabricación.",
+      "audience": "product_users",
+      "lifecycle": "implemented",
+      "evidence_url": "https://github.com/madfam-org/primavera3d/blob/bda9d3600bb73367d1c42dbbdaa3670db28c5789/apps/web/app/quote/page.tsx",
+      "surfaces": [
+        {
+          "kind": "browser",
+          "entry": "https://primavera3d.com/quote",
+          "action": "write",
+          "access": "anonymous",
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/primavera3d/blob/bda9d3600bb73367d1c42dbbdaa3670db28c5789/apps/web/app/quote/page.tsx"
+        }
+      ],
+      "offers": []
+    },
+    {
+      "id": "checkout",
+      "label": "Continuar al pago de una cotización",
+      "job": "Revisar la cotización y continuar al paso de pago desde la misma pantalla.",
+      "audience": "product_users",
+      "lifecycle": "implemented",
+      "evidence_url": "https://github.com/madfam-org/primavera3d/blob/bda9d3600bb73367d1c42dbbdaa3670db28c5789/apps/web/components/QuoteCheckout.tsx",
+      "surfaces": [
+        {
+          "kind": "browser",
+          "entry": "https://primavera3d.com/quote",
+          "action": "write",
+          "access": "customer",
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/primavera3d/blob/bda9d3600bb73367d1c42dbbdaa3670db28c5789/apps/web/components/QuoteCheckout.tsx"
+        }
+      ],
+      "offers": []
+    }
+  ]
+}

@@ -240,3 +240,7 @@ Proprietary - MADFAM LLC. All rights reserved.
 ---
 
 **Part of the MADFAM Ecosystem** | [Cotiza](https://github.com/madfam/digifab-quoting) | [Sim4D](https://github.com/madfam/sim4d) | [Blueprint Harvester](https://github.com/madfam/blueprint-harvester)
+
+## Capability inventory
+
+[Capability inventory](docs/capability-inventory.json) lists source-reviewed user tasks, entry points and supporting implementation. Coverage is partial.
