@@ -21,3 +21,4 @@ infra/k8s/
 # the origin and a SHA-256 per file; a test fails on any local edit, so
 # reformatting them here would break it). Re-vendor instead of editing.
 apps/web/lib/vendor/
+packages/viewer-3d/src/vendor/

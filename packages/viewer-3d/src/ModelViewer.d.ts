@@ -5,5 +5,6 @@ export declare function ModelViewer({
   showGrid,
   showControls,
   environment,
+  fallback,
 }: ModelViewerProps): import('react/jsx-runtime').JSX.Element;
 //# sourceMappingURL=ModelViewer.d.ts.map
