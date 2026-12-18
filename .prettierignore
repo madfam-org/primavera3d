@@ -17,3 +17,7 @@ yarn.lock
 # deploy, which undoes any prettier formatting — so `prettier --check` on them is
 # a recurring false failure. Leave the manifests to kubectl/kustomize.
 infra/k8s/
+# Vendored, unedited copies of another repository's source (SOURCE.json records
+# the origin and a SHA-256 per file; a test fails on any local edit, so
+# reformatting them here would break it). Re-vendor instead of editing.
+apps/web/lib/vendor/
