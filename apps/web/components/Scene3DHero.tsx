@@ -1,58 +1,31 @@
 'use client';
 
-// React Three Fiber maps three.js properties (args, attach, position,
-// intensity, ...) onto its intrinsic elements (mesh, ambientLight, fog, ...).
-// eslint-plugin-react's generic `no-unknown-property` rule does not know about
-// R3F's element namespace and flags these valid props as unknown, so it is
-// disabled for this R3F-only file.
-/* eslint-disable react/no-unknown-property */
+import { useEffect, useState, type ComponentType } from 'react';
 
-import { Canvas } from '@react-three/fiber';
-import { OrbitControls, Float, MeshDistortMaterial } from '@react-three/drei';
-import { useEffect, useRef, useState } from 'react';
-import { Mesh } from 'three';
-// import * as THREE from 'three'; // Used for type references
+import {
+  demoteTier,
+  onTierChange,
+  settleSceneTier,
+  watchPreferences,
+  type Tier,
+} from '../lib/scene-tier';
+import type { Scene3DHeroCanvasProps } from './Scene3DHeroCanvas';
 
-// The hero scene is a WebGL canvas. Some environments have no WebGL context —
-// notably Lighthouse's headless Chrome (which logged errors-in-console when R3F
-// tried and failed to acquire one) and locked-down or older browsers. The scene
-// is purely decorative (`-z-10`), so gate it on a real WebGL probe and fall back
-// to a static gradient rather than letting <Canvas> throw. Probe on the client
-// only, after mount, so SSR renders the fallback and hydration stays stable.
-function useWebGLAvailable() {
-  const [ok, setOk] = useState(false);
-  useEffect(() => {
-    try {
-      const canvas = document.createElement('canvas');
-      setOk(!!(canvas.getContext('webgl2') || canvas.getContext('webgl')));
-    } catch {
-      setOk(false);
-    }
-  }, []);
-  return ok;
-}
+// The landing hero's decorative scene (`-z-10`, `aria-hidden`). Whether a
+// device may draw it is the MADFAM ecosystem's one device check
+// (`lib/scene-tier.ts`):
+//   - `still`: the static blueprint gradient below, and no three.js is fetched.
+//     No WebGL2 or only a software renderer, reduced motion, reduced data or
+//     Save-Data, a crawler or headless browser (Lighthouse included), or a very
+//     small device.
+//   - `lite`: the scene at pixel ratio 1 with lighter geometry.
+//   - `full`: the scene at up to 2x pixel ratio.
+// SSR and the first client render show the gradient; the 3D chunk
+// (`Scene3DHeroCanvas.tsx`) is imported only after the tier settles to `lite`
+// or `full`. A lost GPU context, or reduced motion or reduced data turned on
+// while the page is open, puts the gradient back for the rest of the visit.
 
-function HeroMesh() {
-  const meshRef = useRef<Mesh>(null);
-
-  return (
-    <Float speed={2} rotationIntensity={0.5} floatIntensity={1}>
-      <mesh ref={meshRef} scale={2.5}>
-        <octahedronGeometry args={[1, 4]} />
-        <MeshDistortMaterial
-          color="#2563EB"
-          attach="material"
-          distort={0.3}
-          speed={2}
-          roughness={0.2}
-          metalness={0.8}
-        />
-      </mesh>
-    </Float>
-  );
-}
-
-// Static gradient stand-in shown when WebGL is unavailable — same dark
+// Static gradient stand-in, the drawn equivalent of the scene — same dark
 // blueprint palette, so the hero reads as intentional rather than broken.
 function StaticHeroBackdrop() {
   return (
@@ -63,20 +36,47 @@ function StaticHeroBackdrop() {
   );
 }
 
+type LiveScene = {
+  readonly Canvas: ComponentType<Scene3DHeroCanvasProps>;
+  readonly tier: Exclude<Tier, 'still'>;
+};
+
 export default function Scene3DHero() {
-  const webgl = useWebGLAvailable();
+  const [scene, setScene] = useState<LiveScene | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    const standDown = () => {
+      cancelled = true;
+      setScene(null);
+    };
+    const stopWatching = watchPreferences();
+    const stopListening = onTierChange(next => {
+      if (next.tier === 'still') standDown();
+    });
+
+    const { tier } = settleSceneTier();
+    if (tier !== 'still') {
+      import('./Scene3DHeroCanvas')
+        .then(chunk => {
+          if (!cancelled) setScene({ Canvas: chunk.default, tier });
+        })
+        .catch(() => {
+          // The chunk failed to load: the gradient stays.
+        });
+    }
+
+    return () => {
+      cancelled = true;
+      stopWatching();
+      stopListening();
+    };
+  }, []);
 
   return (
-    <div className="absolute inset-0 -z-10">
-      {webgl ? (
-        <Canvas camera={{ position: [0, 0, 5], fov: 50 }} dpr={[1, 2]}>
-          <ambientLight intensity={0.5} />
-          <directionalLight position={[10, 10, 5]} intensity={1} />
-          <pointLight position={[-10, -10, -5]} intensity={0.5} color="#2563EB" />
-          <HeroMesh />
-          <OrbitControls enableZoom={false} enablePan={false} autoRotate autoRotateSpeed={0.5} />
-          <fog attach="fog" args={['#0A0E27', 5, 15]} />
-        </Canvas>
+    <div className="absolute inset-0 -z-10" aria-hidden="true">
+      {scene ? (
+        <scene.Canvas lite={scene.tier === 'lite'} onLost={() => demoteTier('still', 'lost')} />
       ) : (
         <StaticHeroBackdrop />
       )}

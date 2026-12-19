@@ -16,6 +16,11 @@ export interface ModelViewerProps {
     | 'apartment'
     | 'park'
     | 'lobby';
+  /**
+   * The tool's non-3D path, shown under the explanation when this device cannot
+   * draw the 3D view (scene tier `still`): a thumbnail, a table, a 2D drawing.
+   */
+  fallback?: ReactNode;
 }
 
 export interface Scene3DProps {

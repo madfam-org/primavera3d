@@ -11,6 +11,9 @@ import { config as reactConfig } from '@repo/eslint-config/react-internal';
  * @type {import("eslint").Linter.Config[]}
  */
 export default [
+  // Vendored, unedited copy of another repository's source (SOURCE.json pins
+  // each file's hash; apps/web/__tests__/scene-tier.test.ts asserts them).
+  { ignores: ['src/vendor/**'] },
   ...reactConfig,
   {
     rules: {

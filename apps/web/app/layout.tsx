@@ -4,6 +4,7 @@ import localFont from 'next/font/local';
 import './globals.css';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
+import { PRIMAVERA3D_TIER_BOOTSTRAP } from '@/lib/scene-tier';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -86,7 +87,21 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${geistMono.variable}`}>
+    // `data-tier="still"` is the drawn page; the scene-tier bootstrap in <head>
+    // only ever upgrades it (`lib/scene-tier.ts`), so a visit without script
+    // stays 2D. It changes <html>'s attributes before React hydrates, hence
+    // `suppressHydrationWarning`.
+    <html
+      lang="en"
+      className={`${inter.variable} ${geistMono.variable}`}
+      data-tier="still"
+      suppressHydrationWarning
+    >
+      <head>
+        {/* Which experience this device gets for a 3D scene (`still` / `lite` /
+            `full`) is on <html> before the first frame. */}
+        <script dangerouslySetInnerHTML={{ __html: PRIMAVERA3D_TIER_BOOTSTRAP }} />
+      </head>
       <body className="font-sans bg-blueprint-dark text-white min-h-screen flex flex-col">
         <Navigation />
         <div className="flex-grow">{children}</div>

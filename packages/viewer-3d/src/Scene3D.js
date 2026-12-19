@@ -1,11 +1,13 @@
 'use client';
 import { jsx as _jsx, jsxs as _jsxs } from 'react/jsx-runtime';
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { useFrame } from '@react-three/fiber';
+import { prefersReducedMotion } from './toolCapability.js';
 export function Scene3D({ rotation = true, scale = 1, position = [0, 0, 0] }) {
   const meshRef = useRef(null);
+  const [reducedMotion] = useState(prefersReducedMotion);
   useFrame((state, delta) => {
-    if (meshRef.current && rotation) {
+    if (meshRef.current && rotation && !reducedMotion) {
       meshRef.current.rotation.x += delta * 0.2;
       meshRef.current.rotation.y += delta * 0.3;
     }
