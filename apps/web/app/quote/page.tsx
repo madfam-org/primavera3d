@@ -9,6 +9,15 @@ export const metadata: Metadata = {
     title: 'Get Instant Quote | Primavera3D',
     description:
       'Get instant manufacturing quotes for 3D printing, CNC machining, and laser cutting.',
+    images: [
+      {
+        url: '/og-image.png',
+        width: 1200,
+        height: 630,
+        type: 'image/png',
+        alt: 'Primavera3D: advanced 3D modeling and digital fabrication. A printer\'s frame laying down a flower.',
+      },
+    ],
   },
 };
 

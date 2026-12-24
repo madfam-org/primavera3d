@@ -47,10 +47,11 @@ export const metadata: Metadata = {
     siteName: 'Primavera3D by MADFAM',
     images: [
       {
-        url: '/og-image.jpg',
+        url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'Primavera3D - Advanced 3D Modeling & Digital Fabrication',
+        type: 'image/png',
+        alt: 'Primavera3D: advanced 3D modeling and digital fabrication. A printer\'s frame laying down a flower.',
       },
     ],
     locale: 'en_US',
@@ -61,7 +62,15 @@ export const metadata: Metadata = {
     title: 'Primavera3D | Advanced 3D Modeling & Digital Fabrication',
     description:
       'Transform your ideas into reality with cutting-edge 3D modeling and digital fabrication services.',
-    images: ['/og-image.jpg'],
+    images: [
+      {
+        url: '/og-image.png',
+        width: 1200,
+        height: 630,
+        type: 'image/png',
+        alt: 'Primavera3D: advanced 3D modeling and digital fabrication. A printer\'s frame laying down a flower.',
+      },
+    ],
   },
   robots: {
     index: true,
