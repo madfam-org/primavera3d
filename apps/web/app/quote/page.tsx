@@ -15,7 +15,7 @@ export const metadata: Metadata = {
         width: 1200,
         height: 630,
         type: 'image/png',
-        alt: 'Primavera3D: advanced 3D modeling and digital fabrication. A printer\'s frame laying down a flower.',
+        alt: "Primavera3D: advanced 3D modeling and digital fabrication. A printer's frame laying down a flower.",
       },
     ],
   },
